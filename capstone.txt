@@ -1,0 +1,4 @@
+Capstone Project - Consolidation
+Public remote Git repository:
+
+https://github.com/ChristopherWells95/Comp_task_Django

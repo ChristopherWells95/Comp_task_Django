@@ -1,3 +1,9 @@
+"""URL routing for the ``main`` app.
+
+Maps each public page and the authentication endpoints (login, logout,
+register) to their corresponding view.
+"""
+
 from django.urls import path
 from django.contrib.auth import views as auth_views
 from . import views
