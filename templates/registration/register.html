@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Electric Dreams{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="section">
+        <h2>Create Your Account</h2>
+        <div style="max-width: 400px; margin: 0 auto;">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username:</label>
+                    {{ form.username }}
+                    {% if form.username.help_text %}
+                        <small>{{ form.username.help_text }}</small>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}">Password:</label>
+                    {{ form.password1 }}
+                    {% if form.password1.help_text %}
+                        <small>{{ form.password1.help_text }}</small>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}">Confirm Password:</label>
+                    {{ form.password2 }}
+                    {% if form.password2.help_text %}
+                        <small>{{ form.password2.help_text }}</small>
+                    {% endif %}
+                </div>
+                {% if form.errors %}
+                    <div style="color: red; margin-bottom: 1rem;">
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+                <button type="submit" class="btn">Register</button>
+            </form>
+            <p style="text-align: center; margin-top: 2rem;">
+                Already have an account? <a href="{% url 'login' %}">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

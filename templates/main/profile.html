@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Electric Dreams{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="section">
+        <h2>Welcome, {{ user.username }}!</h2>
+        <div class="card">
+            <h3>Your Profile Information</h3>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+            <p><strong>Member since:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+            <p><strong>Last login:</strong> {{ user.last_login|date:"F d, Y - g:i A" }}</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Member Benefits</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🎫 Priority Tickets</h3>
+                <p>Get early access to concert tickets before they go on sale to the general public.</p>
+            </div>
+            <div class="card">
+                <h3>🎵 Exclusive Content</h3>
+                <p>Access to unreleased tracks, behind-the-scenes content, and member-only updates.</p>
+            </div>
+            <div class="card">
+                <h3>💬 Community Access</h3>
+                <p>Join our member-only forums and connect with other Electric Dreams fans.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Quick Actions</h2>
+        <p>
+            <a href="{% url 'events' %}" class="btn">View Upcoming Events</a>
+            <a href="{% url 'news' %}" class="btn" style="margin-left: 1rem;">Read Latest News</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
